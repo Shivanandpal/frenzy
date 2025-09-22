@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign-up</title>
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body>
+  <main>
+    <div class="login-container">
+      <!-- Left side logo -->
+      <div id="logo">
+        <img class="logoIcon" src="WhatsApp_Image_2025-09-15_at_10.07.11_PM-removebg-preview.png" alt="Logo" />
+      </div>
+
+      <!-- Right side form -->
+      <div id="login-title">
+        <form method="POST" action="signup.php" onsubmit="return validateForm()">
+          <h1>Sign-up</h1>
+
+          <div id="info">
+            <h4>Email:</h4>
+            <input
+              type="text"
+              id="username"
+              name="email"
+              placeholder="Enter your email."
+              required
+              oninput="checkUsername()"
+            />
+            <span id="usernameError" style="color:red; font-size:12px;"></span>
+          </div>
+
+          <div>
+            <h4>Password:</h4>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              oninput="checkPassword()"
+            />
+            <span id="passwordError" style="color:red; font-size:12px;"></span>
+          </div>
+
+          <div>
+            <h4>Confirm Password:</h4>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirm-password"
+              placeholder="Re-enter your password"
+              required
+              oninput="checkcPassword()"
+            />
+            <span id="cpasswordError" style="color:red; font-size:12px;"></span>
+          </div>
+
+          <div id="submit">
+            <button type="submit" class="login-btn">Sign Up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function checkUsername() {
+      let username = document.getElementById("username").value;
+      let usernameError = document.getElementById("usernameError");
+      if (username.length < 6) {
+        usernameError.textContent = "Email should be greater than 6 characters";
+        return false;
+      } else {
+        usernameError.textContent = "";
+        return true;
+      }
+    }
+
+    function checkPassword() {
+      let password = document.getElementById("password").value;
+      let passwordError = document.getElementById("passwordError");
+      let passwordL = /[a-z]/;
+      let passwordU = /[A-Z]/;
+      let passwordS = /[\W_]/;
+      let passwordD = /.{8,}/;
+
+      if (!passwordL.test(password)) {
+        passwordError.textContent = "Should contain a lowercase character";
+        return false;
+      }
+      if (!passwordU.test(password)) {
+        passwordError.textContent = "Should contain at least one uppercase letter";
+        return false;
+      }
+      if (!passwordS.test(password)) {
+        passwordError.textContent = "Should contain at least one special character";
+        return false;
+      }
+      if (!passwordD.test(password)) {
+        passwordError.textContent = "Should be at least 8 characters long";
+        return false;
+      }
+      passwordError.textContent = "";
+      return true;
+    }
+
+    function checkcPassword() {
+      let password = document.getElementById("password").value;
+      let cpassword = document.getElementById("confirmPassword").value;
+      let cpasswordError = document.getElementById("cpasswordError");
+
+      if (cpassword !== password) {
+        cpasswordError.textContent = "Passwords do not match";
+        return false;
+      } else {
+        cpasswordError.textContent = "";
+        return true;
+      }
+    }
+
+    function validateForm() {
+      if (checkUsername() && checkPassword() && checkcPassword()) {
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+
+        let savedUsername = localStorage.getItem("account_username");
+        if (savedUsername === username) {
+          alert("User already exists");
+          window.location.href = "login.html";
+          return false;
+        }
+
+        localStorage.setItem("account_username", username);
+        localStorage.setItem("account_password", password);
+        alert("Sign-up successful, now login");
+        window.location.href = "login.html";
+        return false;
+      }
+      return false;
+    }
+   if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/frenzy/service-worker.js")
+    .then(reg => console.log("Service Worker registered:", reg))
+    .catch(err => console.error("SW registration failed:", err));
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIKSHAVERSE</title>
+    <link rel="stylesheet" href="style (1).css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <img class="logo-icon" width="70" height="70" viewBox="0 0 24 24" fill="none" src="WhatsApp_Image_2025-09-15_at_10.07.11_PM-removebg-preview.png" alt="">
+                <path d="M12 2L2 12H12L22 2V12L12 22V2Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>SHIKSHAVERSE</span>
+        </div>
+        <nav class="sideMenu" id="sideMenu" aria-label="Main navigation">
+      <button class="close-btn" id="close-btn">X</button>
+       <button id="stu-btn" class="stuBtn">
+        <a href="login.html">Student Login</a>
+       </button>
+        <button id="teach-btn" class="teachBtn">Teacher login</button>
+        <a class="signIn" id="sign-in" href="signup.html">Sign-Up</a>
+    </nav>
+
+    <button class="mobile-menu-btn" id="openMobile">☰</button>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1>Unlock Your Potential<br>Future of Learning</h1>
+        </div>
+    </main>
+
+    <section class="info-section">
+        <div class="info-card about-us">
+            <h2>ABOUT US</h2>
+            <h3>Our Mission</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="info-card get-started">
+            <h2>GET STARTED</h2>
+            <h3>User Guide</h3>
+            <p>New sade of luses for your ticlemen.</p>
+            <div class="action-buttons">
+                <a href="#" class="btn btn-action">
+                    <span class="material-icons">cloud_download</span>
+                    <span>DOWNLOADS</span>
+                </a>
+                <a href="#" class="btn btn-action">
+                    <span class="material-icons">lock</span>
+                    <span>LOGIN HERE FREE</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <script>
+        const bar = document.getElementById("openMobile");
+const closeBtn = document.getElementById("close-btn");
+const sideMenu = document.getElementById("sideMenu");
+
+bar.onclick = () => sideMenu.classList.add("open");
+closeBtn.onclick = () => sideMenu.classList.remove("open");
+
+  if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/frenzy/service-worker.js")
+    .then(reg => console.log("Service Worker registered:", reg))
+    .catch(err => console.error("SW registration failed:", err));
+}
+
+
+
+    </script>
+
+</body>
+</html>

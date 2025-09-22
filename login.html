@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main>
+    <div class="login-container">
+
+      <!-- Left side logo -->
+      <div id="logo">
+        <img
+          class="logoIcon"
+          src="WhatsApp_Image_2025-09-15_at_10.07.11_PM-removebg-preview.png"
+          alt="Logo"
+        />
+      </div>
+
+      <!-- Right side form -->
+      <div id="login-title">
+        <form method="POST" action="login.php" onsubmit="return validateForm()">
+          <h1>𝓛𝓸𝓰𝓲𝓷</h1>
+
+          <div>
+            <h4 id="one">Student Id:</h4>
+            <input
+              type="text"
+              id="studentId"
+              name="student-id"
+              placeholder="Enter your student id"
+              required
+              oninput="checkUsername()"
+            />
+            <span id="usernameError" style="color:red; font-size:12px;"></span>
+          </div>
+
+          <div>
+            <h4 id="two">Password:</h4>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              oninput="checkPassword()"
+            />
+            <span id="passwordError" style="color:red; font-size:12px;"></span>
+            <br />
+            <a id="forgot" class="forgot" href="forgot.html">
+              Forgot password?
+            </a>
+          </div>
+
+          <div id="submit">
+            <button type="submit" id="loginBtn" class="login-btn">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function checkUsername() {
+      let username = document.getElementById("studentId").value;
+      let usernameError = document.getElementById("usernameError");
+
+      if (username.length < 6) {
+        usernameError.textContent = "Student ID must be at least 6 characters";
+        return false;
+      } else {
+        usernameError.textContent = "";
+        return true;
+      }
+    }
+
+    function checkPassword() {
+      let password = document.getElementById("password").value;
+      let passwordError = document.getElementById("passwordError");
+
+      let passwordL = /[a-z]/;
+      let passwordU = /[A-Z]/;
+      let passwordS = /[\W_]/;
+      let passwordD = /.{8,}/;
+
+      if (!passwordL.test(password)) {
+        passwordError.textContent = "Must contain a lowercase character";
+        return false;
+      }
+      if (!passwordU.test(password)) {
+        passwordError.textContent = "Must contain an uppercase character";
+        return false;
+      }
+      if (!passwordS.test(password)) {
+        passwordError.textContent = "Must contain a special character";
+        return false;
+      }
+      if (!passwordD.test(password)) {
+        passwordError.textContent = "Must be at least 8 characters long";
+        return false;
+      }
+
+      passwordError.textContent = "";
+      return true;
+    }
+
+    function validateForm() {
+      if (!checkUsername() || !checkPassword()) {
+        return false;
+      }
+
+      let username = document.getElementById("studentId").value;
+      let password = document.getElementById("password").value;
+
+      let savedUsername = localStorage.getItem("account_username");
+      let savedPassword = localStorage.getItem("account_password");
+
+      if (username === savedUsername && password === savedPassword) {
+        alert("Login Successful!");
+        localStorage.setItem("currentUser", username);
+        window.location.href = "studentDashboard.html";
+        return false;
+      } else {
+        alert("Invalid Credentials or Please Sign Up First");
+        return false;
+      }
+    }
+   if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/frenzy/service-worker.js")
+    .then(reg => console.log("Service Worker registered:", reg))
+    .catch(err => console.error("SW registration failed:", err));
+}
+
+  </script>
+</body>
+</html>
