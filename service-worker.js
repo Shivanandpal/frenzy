@@ -4,7 +4,7 @@ const CACHE_NAME = "shikshaverse-cache-v1";
 // sari important files jo offline kaam karein
 const urlsToCache = [
   "/",
-  "/index (5).html",
+  "/index.html",
   "/login.html",
   "/signup.html",
   "/game.html",
@@ -49,7 +49,7 @@ self.addEventListener("fetch", (event) => {
       return (
         response ||
         fetch(event.request).catch(() =>
-          caches.match("/index (5).html") // fallback agar offline ho
+          caches.match("/index.html") // fallback agar offline ho
         )
       );
     })
